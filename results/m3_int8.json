@@ -1,0 +1,156 @@
+{
+  "fp32_artifact": "models\\model_fp32.onnx",
+  "int8_artifact": "models\\model_int8.onnx",
+  "fp32_bytes": 268754313,
+  "int8_bytes": 139698187,
+  "size_reduction_pct": 48.02011344837469,
+  "settings": {
+    "mode": "dynamic",
+    "op_types": [
+      "MatMul"
+    ],
+    "weight_type": "QInt8",
+    "per_channel": true,
+    "reduce_range": true,
+    "preprocess": "ONNX shape inference only"
+  },
+  "graph": {
+    "opsets": {
+      "ai.onnx": 18
+    },
+    "node_count": 453,
+    "initializer_count": 201,
+    "initializer_dtypes": {
+      "BOOL": 1,
+      "FLOAT": 110,
+      "INT64": 14,
+      "INT8": 76
+    },
+    "external_data_files": [],
+    "operators": {
+      "Add": 63,
+      "And": 2,
+      "Cast": 39,
+      "Concat": 15,
+      "Div": 6,
+      "DynamicQuantizeLinear": 26,
+      "Erf": 6,
+      "Expand": 2,
+      "Gather": 3,
+      "GatherND": 1,
+      "GreaterOrEqual": 1,
+      "IsNaN": 6,
+      "LayerNormalization": 13,
+      "MatMul": 12,
+      "MatMulInteger": 38,
+      "Max": 1,
+      "Mul": 100,
+      "Range": 2,
+      "Relu": 1,
+      "Reshape": 36,
+      "Shape": 9,
+      "Slice": 19,
+      "Softmax": 6,
+      "Squeeze": 2,
+      "Transpose": 30,
+      "Unsqueeze": 7,
+      "Where": 7
+    },
+    "input_names": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "output_names": [
+      "logits"
+    ]
+  },
+  "execution_providers": [
+    "CPUExecutionProvider"
+  ],
+  "cases": [
+    {
+      "input_shape": [
+        1,
+        32
+      ],
+      "output_shape": [
+        1,
+        2
+      ],
+      "max_abs_logit_error": 0.01685047149658203,
+      "top1_matches": 1,
+      "fp32_class_ids": [
+        1
+      ],
+      "int8_class_ids": [
+        1
+      ]
+    },
+    {
+      "input_shape": [
+        1,
+        64
+      ],
+      "output_shape": [
+        1,
+        2
+      ],
+      "max_abs_logit_error": 0.026300907135009766,
+      "top1_matches": 1,
+      "fp32_class_ids": [
+        1
+      ],
+      "int8_class_ids": [
+        1
+      ]
+    },
+    {
+      "input_shape": [
+        4,
+        32
+      ],
+      "output_shape": [
+        4,
+        2
+      ],
+      "max_abs_logit_error": 0.09350371360778809,
+      "top1_matches": 4,
+      "fp32_class_ids": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "int8_class_ids": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "input_shape": [
+        4,
+        64
+      ],
+      "output_shape": [
+        4,
+        2
+      ],
+      "max_abs_logit_error": 0.2875208854675293,
+      "top1_matches": 4,
+      "fp32_class_ids": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "int8_class_ids": [
+        1,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+backend,precision,provider,graph_opt,batch_size,sequence_length,intra_threads,inter_threads,warmups,iterations,trial,artifact_bytes,timing_scope,mean_ms,median_ms,p95_ms,throughput_samples_s,peak_rss_bytes,status
+pytorch_fp32,FP32,PyTorch CPU,n/a,1,32,1,1,5,20,1,267832558,model_only,72.94743500000001,67.81945,102.722525,13.708501196786425,650043392,ok
+onnx_fp32,FP32,CPUExecutionProvider,all,1,32,1,1,5,20,1,268754313,model_only,57.489025000000005,51.61985,85.27909500000001,17.394624452232403,426336256,ok
+onnx_int8,dynamic INT8,CPUExecutionProvider,all,1,32,1,1,5,20,1,139698187,model_only,36.265935,34.3441,46.560195,27.57408570880635,297906176,ok
+onnx_fp32,FP32,CPUExecutionProvider,disabled,1,32,1,1,5,20,1,268754313,model_only,61.917875,52.884100000000004,92.822445,16.15042505899952,425975808,ok

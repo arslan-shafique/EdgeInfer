@@ -1,0 +1,175 @@
+{
+  "artifact": "models\\model_fp32.onnx",
+  "artifact_bytes": 268754313,
+  "exporter": "dynamo",
+  "torch_threads": 1,
+  "graph": {
+    "opsets": {
+      "ai.onnx": 18
+    },
+    "node_count": 311,
+    "initializer_count": 125,
+    "operators": {
+      "Add": 61,
+      "And": 2,
+      "Cast": 1,
+      "Concat": 15,
+      "Div": 6,
+      "Erf": 6,
+      "Expand": 2,
+      "Gather": 3,
+      "GatherND": 1,
+      "Gemm": 2,
+      "GreaterOrEqual": 1,
+      "IsNaN": 6,
+      "LayerNormalization": 13,
+      "MatMul": 48,
+      "Max": 1,
+      "Mul": 24,
+      "Range": 2,
+      "Relu": 1,
+      "Reshape": 36,
+      "Shape": 9,
+      "Slice": 19,
+      "Softmax": 6,
+      "Squeeze": 2,
+      "Transpose": 30,
+      "Unsqueeze": 7,
+      "Where": 7
+    },
+    "input_names": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "output_names": [
+      "logits"
+    ]
+  },
+  "execution_providers": [
+    "CPUExecutionProvider"
+  ],
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch",
+        "sequence"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch",
+        "sequence"
+      ],
+      "type": "tensor(int64)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch",
+        2
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "rtol": 0.001,
+  "atol": 0.0001,
+  "cases": [
+    {
+      "input_shape": [
+        1,
+        32
+      ],
+      "output_shape": [
+        1,
+        2
+      ],
+      "padding_tokens": 25,
+      "max_abs_logit_error": 4.76837158203125e-07,
+      "top1_matches": 1,
+      "near_ties": 0,
+      "pytorch_labels": [
+        "POSITIVE"
+      ],
+      "onnx_labels": [
+        "POSITIVE"
+      ]
+    },
+    {
+      "input_shape": [
+        1,
+        64
+      ],
+      "output_shape": [
+        1,
+        2
+      ],
+      "padding_tokens": 57,
+      "max_abs_logit_error": 9.5367431640625e-07,
+      "top1_matches": 1,
+      "near_ties": 0,
+      "pytorch_labels": [
+        "POSITIVE"
+      ],
+      "onnx_labels": [
+        "POSITIVE"
+      ]
+    },
+    {
+      "input_shape": [
+        4,
+        32
+      ],
+      "output_shape": [
+        4,
+        2
+      ],
+      "padding_tokens": 93,
+      "max_abs_logit_error": 1.1920928955078125e-06,
+      "top1_matches": 4,
+      "near_ties": 0,
+      "pytorch_labels": [
+        "POSITIVE",
+        "NEGATIVE",
+        "NEGATIVE",
+        "POSITIVE"
+      ],
+      "onnx_labels": [
+        "POSITIVE",
+        "NEGATIVE",
+        "NEGATIVE",
+        "POSITIVE"
+      ]
+    },
+    {
+      "input_shape": [
+        4,
+        64
+      ],
+      "output_shape": [
+        4,
+        2
+      ],
+      "padding_tokens": 221,
+      "max_abs_logit_error": 1.1920928955078125e-06,
+      "top1_matches": 4,
+      "near_ties": 0,
+      "pytorch_labels": [
+        "POSITIVE",
+        "NEGATIVE",
+        "NEGATIVE",
+        "POSITIVE"
+      ],
+      "onnx_labels": [
+        "POSITIVE",
+        "NEGATIVE",
+        "NEGATIVE",
+        "POSITIVE"
+      ]
+    }
+  ]
+}

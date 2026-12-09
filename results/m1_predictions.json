@@ -1,0 +1,99 @@
+{
+  "model": {
+    "type": "distilbert",
+    "device": "cpu",
+    "hidden_size": 768,
+    "layers": 6,
+    "attention_heads": 12,
+    "parameters": 66955010,
+    "parameter_bytes": 267820040,
+    "id_to_label": {
+      "0": "NEGATIVE",
+      "1": "POSITIVE"
+    },
+    "checkpoint": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    "revision": "714eb0fa89d2f80546fda750413ed43d93601a13"
+  },
+  "inputs": {
+    "shape": [
+      2,
+      7
+    ],
+    "input_ids_dtype": "torch.int64",
+    "attention_mask_dtype": "torch.int64",
+    "input_ids": [
+      [
+        101,
+        1045,
+        3866,
+        2023,
+        3185,
+        1012,
+        102
+      ],
+      [
+        101,
+        9643,
+        1012,
+        102,
+        0,
+        0,
+        0
+      ]
+    ],
+    "attention_mask": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "logits": {
+    "shape": [
+      2,
+      2
+    ],
+    "dtype": "torch.float32",
+    "values": [
+      [
+        -4.336818695068359,
+        4.673018455505371
+      ],
+      [
+        4.706773281097412,
+        -3.793555498123169
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "text": "I loved this movie.",
+      "class_id": 1,
+      "label": "POSITIVE"
+    },
+    {
+      "text": "Awful.",
+      "class_id": 0,
+      "label": "NEGATIVE"
+    }
+  ],
+  "verification": {
+    "single_and_batch_labels_match": true,
+    "repeat_logits_match": true,
+    "torch_threads": 1
+  }
+}

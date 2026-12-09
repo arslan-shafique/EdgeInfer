@@ -1,0 +1,591 @@
+{
+  "started_utc": "2026-12-09T01:00:13.857682+00:00",
+  "ort_version": "1.32.0",
+  "hardware": {
+    "os": "Windows",
+    "os_version": "10.0.26300",
+    "architecture": "AMD64",
+    "wsl": false,
+    "cpu_model": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "logical_cpus": 8,
+    "physical_cores": 4,
+    "ram_total_bytes": 16952049664,
+    "ram_available_bytes": 4215328768,
+    "disk_free_bytes": 102228656128,
+    "python": "3.12.14",
+    "virtual_environment": true,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "onnxscript": "0.7.2",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    }
+  },
+  "input_shape": [
+    1,
+    64
+  ],
+  "text": "I loved this movie and would happily watch it again with friends.",
+  "intra_threads": 1,
+  "inter_threads": 1,
+  "input_sha256": "fc89c9ab8673543c5313d5521c7223a742a99df158d5a696908a15a02e7e0bb6",
+  "trace_warmups": 0,
+  "iterations": 10,
+  "graph_optimization": "all",
+  "duration_scope": "Summed complete node kernel spans in microseconds; excludes session spans",
+  "profiles": {
+    "onnx_fp32": {
+      "trace": "results\\traces\\m6\\onnx_fp32_2026-12-09_06-00-13_861.json",
+      "num_model_runs": 10,
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "saved_graph_node_count": 311,
+      "saved_graph_ops": {
+        "Add": 61,
+        "And": 2,
+        "Cast": 1,
+        "Concat": 15,
+        "Div": 6,
+        "Erf": 6,
+        "Expand": 2,
+        "Gather": 3,
+        "GatherND": 1,
+        "Gemm": 2,
+        "GreaterOrEqual": 1,
+        "IsNaN": 6,
+        "LayerNormalization": 13,
+        "MatMul": 48,
+        "Max": 1,
+        "Mul": 24,
+        "Range": 2,
+        "Relu": 1,
+        "Reshape": 36,
+        "Shape": 9,
+        "Slice": 19,
+        "Softmax": 6,
+        "Squeeze": 2,
+        "Transpose": 30,
+        "Unsqueeze": 7,
+        "Where": 7
+      },
+      "distinct_executed_nodes": 280,
+      "kernel_events": 2800,
+      "summed_kernel_us": 1348431,
+      "operators": [
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "MatMul",
+          "distinct_nodes": 42,
+          "calls": 420,
+          "total_us": 1118742,
+          "mean_us": 2663.6714285714284
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "SkipLayerNormalization",
+          "distinct_nodes": 12,
+          "calls": 120,
+          "total_us": 76904,
+          "mean_us": 640.8666666666667
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Add",
+          "distinct_nodes": 37,
+          "calls": 370,
+          "total_us": 31131,
+          "mean_us": 84.13783783783784
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Erf",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 21307,
+          "mean_us": 355.1166666666667
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Mul",
+          "distinct_nodes": 12,
+          "calls": 120,
+          "total_us": 15834,
+          "mean_us": 131.95
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Transpose",
+          "distinct_nodes": 30,
+          "calls": 300,
+          "total_us": 14494,
+          "mean_us": 48.31333333333333
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Where",
+          "distinct_nodes": 7,
+          "calls": 70,
+          "total_us": 13928,
+          "mean_us": 198.97142857142856
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "FusedMatMul",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 12768,
+          "mean_us": 212.8
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Div",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 11197,
+          "mean_us": 186.61666666666667
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Softmax",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 6828,
+          "mean_us": 113.8
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Reshape",
+          "distinct_nodes": 36,
+          "calls": 360,
+          "total_us": 5395,
+          "mean_us": 14.98611111111111
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "IsNaN",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 3788,
+          "mean_us": 63.13333333333333
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Slice",
+          "distinct_nodes": 19,
+          "calls": 190,
+          "total_us": 3070,
+          "mean_us": 16.157894736842106
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Concat",
+          "distinct_nodes": 15,
+          "calls": 150,
+          "total_us": 2552,
+          "mean_us": 17.013333333333332
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "FusedGemm",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 2543,
+          "mean_us": 254.3
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Gather",
+          "distinct_nodes": 9,
+          "calls": 90,
+          "total_us": 2365,
+          "mean_us": 26.27777777777778
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Shape",
+          "distinct_nodes": 9,
+          "calls": 90,
+          "total_us": 1303,
+          "mean_us": 14.477777777777778
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Unsqueeze",
+          "distinct_nodes": 7,
+          "calls": 70,
+          "total_us": 1003,
+          "mean_us": 14.32857142857143
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "LayerNormalization",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 955,
+          "mean_us": 95.5
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "And",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 367,
+          "mean_us": 18.35
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Expand",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 338,
+          "mean_us": 16.9
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Range",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 318,
+          "mean_us": 15.9
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Gemm",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 294,
+          "mean_us": 29.4
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Squeeze",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 238,
+          "mean_us": 11.9
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "GatherND",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 216,
+          "mean_us": 21.6
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Cast",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 188,
+          "mean_us": 18.8
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "GreaterOrEqual",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 187,
+          "mean_us": 18.7
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Max",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 178,
+          "mean_us": 17.8
+        }
+      ]
+    },
+    "onnx_int8": {
+      "trace": "results\\traces\\m6\\onnx_int8_2026-12-09_06-00-17_302.json",
+      "num_model_runs": 10,
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "saved_graph_node_count": 453,
+      "saved_graph_ops": {
+        "Add": 63,
+        "And": 2,
+        "Cast": 39,
+        "Concat": 15,
+        "Div": 6,
+        "DynamicQuantizeLinear": 26,
+        "Erf": 6,
+        "Expand": 2,
+        "Gather": 3,
+        "GatherND": 1,
+        "GreaterOrEqual": 1,
+        "IsNaN": 6,
+        "LayerNormalization": 13,
+        "MatMul": 12,
+        "MatMulInteger": 38,
+        "Max": 1,
+        "Mul": 100,
+        "Range": 2,
+        "Relu": 1,
+        "Reshape": 36,
+        "Shape": 9,
+        "Slice": 19,
+        "Softmax": 6,
+        "Squeeze": 2,
+        "Transpose": 30,
+        "Unsqueeze": 7,
+        "Where": 7
+      },
+      "distinct_executed_nodes": 263,
+      "kernel_events": 2630,
+      "summed_kernel_us": 875374,
+      "operators": [
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "DynamicQuantizeMatMul",
+          "distinct_nodes": 20,
+          "calls": 200,
+          "total_us": 507272,
+          "mean_us": 2536.36
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "MatMulIntegerToFloat",
+          "distinct_nodes": 18,
+          "calls": 180,
+          "total_us": 175463,
+          "mean_us": 974.7944444444445
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "SkipLayerNormalization",
+          "distinct_nodes": 12,
+          "calls": 120,
+          "total_us": 65669,
+          "mean_us": 547.2416666666667
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Erf",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 18646,
+          "mean_us": 310.76666666666665
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Mul",
+          "distinct_nodes": 12,
+          "calls": 120,
+          "total_us": 14615,
+          "mean_us": 121.79166666666667
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Transpose",
+          "distinct_nodes": 30,
+          "calls": 300,
+          "total_us": 12823,
+          "mean_us": 42.74333333333333
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Where",
+          "distinct_nodes": 7,
+          "calls": 70,
+          "total_us": 12765,
+          "mean_us": 182.35714285714286
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "FusedMatMul",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 9874,
+          "mean_us": 164.56666666666666
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Add",
+          "distinct_nodes": 13,
+          "calls": 130,
+          "total_us": 9825,
+          "mean_us": 75.57692307692308
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "MatMul",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 9249,
+          "mean_us": 154.15
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Div",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 8830,
+          "mean_us": 147.16666666666666
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Softmax",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 6458,
+          "mean_us": 107.63333333333334
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Reshape",
+          "distinct_nodes": 36,
+          "calls": 360,
+          "total_us": 5002,
+          "mean_us": 13.894444444444444
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "DynamicQuantizeLinear",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 3755,
+          "mean_us": 62.583333333333336
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "IsNaN",
+          "distinct_nodes": 6,
+          "calls": 60,
+          "total_us": 3270,
+          "mean_us": 54.5
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Slice",
+          "distinct_nodes": 19,
+          "calls": 190,
+          "total_us": 2933,
+          "mean_us": 15.436842105263159
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Concat",
+          "distinct_nodes": 15,
+          "calls": 150,
+          "total_us": 2380,
+          "mean_us": 15.866666666666667
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Gather",
+          "distinct_nodes": 9,
+          "calls": 90,
+          "total_us": 2094,
+          "mean_us": 23.266666666666666
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Shape",
+          "distinct_nodes": 9,
+          "calls": 90,
+          "total_us": 1163,
+          "mean_us": 12.922222222222222
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Unsqueeze",
+          "distinct_nodes": 7,
+          "calls": 70,
+          "total_us": 784,
+          "mean_us": 11.2
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "LayerNormalization",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 736,
+          "mean_us": 73.6
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "And",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 377,
+          "mean_us": 18.85
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Range",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 256,
+          "mean_us": 12.8
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Expand",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 244,
+          "mean_us": 12.2
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Squeeze",
+          "distinct_nodes": 2,
+          "calls": 20,
+          "total_us": 199,
+          "mean_us": 9.95
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "GatherND",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 168,
+          "mean_us": 16.8
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "GreaterOrEqual",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 160,
+          "mean_us": 16.0
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Max",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 138,
+          "mean_us": 13.8
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Cast",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 120,
+          "mean_us": 12.0
+        },
+        {
+          "provider": "CPUExecutionProvider",
+          "operator": "Relu",
+          "distinct_nodes": 1,
+          "calls": 10,
+          "total_us": 106,
+          "mean_us": 10.6
+        }
+      ]
+    }
+  }
+}

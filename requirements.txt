@@ -1,0 +1,9 @@
+# Install CPU PyTorch separately using the index in README.md.
+transformers
+numpy
+onnx
+onnxruntime
+onnxscript
+scikit-learn
+psutil
+pytest
