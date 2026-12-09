@@ -15,6 +15,8 @@ Latency uses batch 1, length 64, one CPU thread, and ONNX Runtime graph optimiza
 
 INT8 reduced model size by 48% and median latency by 27% in this comparison. Accuracy fell by 0.69 percentage points, and P95 latency increased by 2.47 ms.
 
+<img src="assets/edgeinfer-overview.jpg" width="620" alt="EdgeInfer workflow from PyTorch FP32 through ONNX FP32 to ONNX INT8, with model size, CPU latency, and SST-2 accuracy results.">
+
 The pretrained checkpoint is [DistilBERT fine-tuned on SST-2](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) at revision `714eb0fa89d2f80546fda750413ed43d93601a13`. Labeled data comes from the validation split of [GLUE SST-2](https://huggingface.co/datasets/nyu-mll/glue). The local model weights and raw profiling traces are excluded from version control.
 
 ## 1. Set up the environment
